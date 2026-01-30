@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - ذهب النحل</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        honey: {
+                            50: '#fffbeb',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navbar (Simplified) -->
+    <nav class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-honey-600 flex items-center gap-2">
+                <i class="fas fa-certificate text-honey-500"></i>
+                <span>ذهب النحل</span>
+            </a>
+            <a href="index.html" class="text-sm font-medium text-gray-500 hover:text-honey-600">
+                <i class="fas fa-arrow-right ml-1"></i> العودة للتسوق
+            </a>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">إتمام الطلب</h1>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Checkout Form -->
+            <div class="w-full lg:w-2/3 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-honey-500"></i>
+                    بيانات الشحن
+                </h2>
+
+                <form id="checkout-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">الاسم الكامل</label>
+                            <input type="text" id="name" required
+                                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-honey-500 outline-none"
+                                placeholder="مثال: أحمد محمد">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف</label>
+                            <input type="tel" id="phone" required
+                                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-honey-500 outline-none"
+                                placeholder="01xxxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">العنوان بالتفصيل</label>
+                        <input type="text" id="address" required
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-honey-500 outline-none"
+                            placeholder="الشارع، رقم العمارة، الشقة">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">المدينة</label>
+                            <select id="city" required
+                                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-honey-500 outline-none bg-white">
+                                <option value="">اختر المدينة</option>
+                                <option value="cairo">القاهرة</option>
+                                <option value="giza">الجيزة</option>
+                                <option value="alex">الإسكندرية</option>
+                                <option value="mansoura">المنصورة</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">ملاحظات إضافية (اختياري)</label>
+                            <input type="text" id="notes"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-honey-500 outline-none"
+                                placeholder="علامة مميزة...">
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 flex items-center gap-2">
+                        <i class="fas fa-credit-card text-honey-500"></i>
+                        طريقة الدفع
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label
+                            class="border p-4 rounded-lg flex items-center gap-3 cursor-pointer hover:border-honey-500 transition relative">
+                            <input type="radio" name="payment" value="cod" checked
+                                class="text-honey-600 focus:ring-honey-500">
+                            <i class="fas fa-money-bill-wave text-xl text-green-600"></i>
+                            <span class="font-bold text-gray-700">الدفع عند الاستلام</span>
+                        </label>
+                        <label
+                            class="border p-4 rounded-lg flex items-center gap-3 cursor-pointer hover:border-honey-500 transition relative opacity-60">
+                            <input type="radio" name="payment" value="card" disabled
+                                class="text-honey-600 focus:ring-honey-500">
+                            <i class="fab fa-cc-visa text-xl text-blue-600"></i>
+                            <span class="font-bold text-gray-700">بطاقة ائتمان (قريباً)</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="submit"
+                            class="w-full bg-honey-600 hover:bg-honey-700 text-white font-bold py-4 rounded-xl shadow-lg transition transform active:scale-95 text-lg">
+                            تبيد الطلب الآن
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="w-full lg:w-1/3">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 sticky top-24">
+                    <h3 class="text-lg font-bold mb-4 border-b pb-2">ملخص الطلب</h3>
+
+                    <div id="order-items" class="space-y-3 mb-4 max-h-60 overflow-y-auto custom-scrollbar pr-1">
+                        <!-- Items rendered via JS -->
+                    </div>
+
+                    <div class="space-y-2 text-sm border-t pt-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>المجموع الفرعي</span>
+                            <span id="subtotal">0 ج.م</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>الشحن</span>
+                            <span id="shipping">50 ج.م</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg text-honey-700 pt-2 border-t mt-2">
+                            <span>الإجمالي</span>
+                            <span id="total-final">0 ج.م</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 invisible">
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center relative z-10 transform scale-90 opacity-0 transition-all duration-300"
+            id="success-content">
+            <div
+                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-500 text-4xl animate-bounce">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">تم الطلب بنجاح!</h2>
+            <p class="text-gray-600 mb-6">شكراً لك، سيتم التواصل معك قريباً لتأكيد الطلب.</p>
+            <a href="index.html"
+                class="block w-full bg-honey-600 hover:bg-honey-700 text-white font-bold py-3 rounded-lg transition">
+                العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>
